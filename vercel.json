@@ -1,0 +1,7 @@
+{
+  "crons": [
+    { "path": "/api/fetch-news",      "schedule": "*/30 * * * *" },
+    { "path": "/api/generate-images", "schedule": "*/10 * * * *" },
+    { "path": "/api/post-social",     "schedule": "*/10 * * * *" }
+  ]
+}
