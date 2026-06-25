@@ -7,7 +7,8 @@ export default async function handler(req, res) {
   let done = 0;
   for (const page of rows) {
     const headline = getProp(page, "Headline (Sindhi)", "title");
-    const photo = getProp(page, "Image", "files") || `${process.env.PUBLIC_BASE_URL}/default-photo.jpg`;
+    // ASLI article photo mile to wahi, warna render.js khud default-photo inline kar dega
+    const photo = getProp(page, "Image", "files") || "";
     const url = await renderImage({ headline, photoUrl: photo, id: page.id });
     await setStatus(page.id, "Image Review", {
       "Image": { files: [{ name: "news.png", external: { url } }] },
